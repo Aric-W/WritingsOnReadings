@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Title — Book Review</title>
+  <style>
+    /* ==========================================================================
+       TEMPLATE SETTINGS
+       Adjust these variables to customize colors, fonts, and the fixed column
+       width across all of your book review pages.
+       ========================================================================== */
+    :root {
+      --page-bg: #f5f4f0;
+      --paper-bg: #ffffff;
+      --text-primary: #1f2328;
+      --text-secondary: #59636e;
+      --border-color: #e2dfd7;
+      --accent-color: #2c4c6e;
+
+      /* Fixed single-column width for the review body (Word-document style) */
+      --review-column-width: 700px;
+
+      /* Font stacks (self-contained system fonts — no external downloads needed) */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    /* Base Reset */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Vertical Page Container */
+    .review-page {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    /* ==========================================================================
+       1. TITLE SECTION (Center-aligned, large font)
+       ========================================================================== */
+    .review-header {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .review-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .review-subtitle {
+      margin: 0.65rem 0 0;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       2. IMAGES SECTION (Center-aligned, adapts to varying cover sizes)
+       ========================================================================== */
+    .book-images {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .book-images figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Keeps images of any dimension proportional, crisp, and never overflowing */
+    .book-images img {
+      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+      background-color: var(--paper-bg);
+    }
+
+    .book-images figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       3. BOOK INFO SECTION (Center-aligned metadata like ISBN, Author, etc.)
+       ========================================================================== */
+    .book-info {
+      width: 100%;
+      max-width: var(--review-column-width);
+      text-align: center;
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+    }
+
+    .book-info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .book-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 88px;
+    }
+
+    .book-info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .book-info-value {
+      margin-top: 0.15rem;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. REVIEW BODY SECTION (Single-column, fixed-width Word-document style)
+       ========================================================================== */
+    .review-body {
+      /* Fixed column width on desktop, smoothly shrinks on smaller screens */
+      width: 100%;
+      max-width: var(--review-column-width);
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: clamp(1.75rem, 5vw, 3.5rem);
+
+      /* Document-style reading typography */
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .review-body h2 {
+      margin: 2rem 0 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      line-height: 1.35;
+    }
+
+    .review-body h2:first-child {
+      margin-top: 0;
+    }
+
+    .review-body p {
+      margin: 0 0 1.25rem;
+    }
+
+    .review-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-body blockquote {
+      margin: 1.5rem 0;
+      padding: 0.25rem 0 0.25rem 1.25rem;
+      border-left: 3px solid var(--accent-color);
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* Responsive adjustments for smaller viewports */
+    @media (max-width: 600px) {
+      .review-page {
+        padding: 2rem 1rem 3rem;
+        gap: 1.75rem;
+      }
+
+      .book-images img {
+        max-height: 320px;
+      }
+
+      .review-body {
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="review-page">
+
+    <!-- 1. CENTER-ALIGNED PAGE TITLE -->
+    <header class="review-header">
+      <h1 class="review-title">The Shadow of the Wind</h1>
+      <p class="review-subtitle">A Review by Your Name</p>
+    </header>
+
+    <!-- 2. CENTER-ALIGNED IMAGES SECTION (Handles single or multiple covers of any size) -->
+    <section class="book-images" aria-label="Book Cover Images">
+      <figure>
+        <!-- Replace the src below with your own book cover image path (e.g., images/book-cover.jpg) -->
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='390' viewBox='0 0 260 390'%3E%3Crect width='260' height='390' rx='6' fill='%232c4c6e'/%3E%3Crect x='14' y='14' width='232' height='362' rx='3' fill='none' stroke='%23d4b483' stroke-width='2'/%3E%3Ctext x='130' y='165' text-anchor='middle' fill='%23f5f4f0' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EBOOK COVER%3C/text%3E%3Ctext x='130' y='198' text-anchor='middle' fill='%23d4b483' font-family='sans-serif' font-size='12' letter-spacing='2'%3EPLACEHOLDER%3C/text%3E%3Ctext x='130' y='330' text-anchor='middle' fill='%23cbd5e1' font-family='sans-serif' font-size='11'%3EReplace img src with your photo%3C/text%3E%3C/svg%3E"
+          alt="Sample book cover placeholder"
+        >
+        <figcaption>First Edition Hardcover</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. CENTER-ALIGNED BOOK INFO SECTION -->
+    <section class="book-info" aria-label="Book Information">
+      <ul class="book-info-list">
+        <li class="book-info-item">
+          <span class="book-info-label">Author</span>
+          <span class="book-info-value">Carlos Ruiz Zafón</span>
+        </li>
+        <li class="book-info-item">
+          <span class="book-info-label">ISBN</span>
+          <span class="book-info-value">978-0-14-303490-2</span>
+        </li>
+        <li class="book-info-item">
+          <span class="book-info-label">Published</span>
+          <span class="book-info-value">2001</span>
+        </li>
+        <li class="book-info-item">
+          <span class="book-info-label">Pages</span>
+          <span class="book-info-value">487</span>
+        </li>
+        <li class="book-info-item">
+          <span class="book-info-label">Rating</span>
+          <span class="book-info-value">4.5 / 5</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. SINGLE-COLUMN, FIXED-WIDTH REVIEW BODY (Word-document style) -->
+    <article class="review-body" aria-label="Book Review">
+      <h2>First Impressions</h2>
+      <p>
+        This is the main body of your book review. It is styled as a single, fixed-width
+        column (700px wide by default) on a clean paper-like surface so it reads like a
+        word-processor document. On narrower screens such as phones, the column shrinks
+        smoothly to fit the screen without horizontal scrolling.
+      </p>
+      <p>
+        Use standard paragraph tags for each section of your commentary. You can also
+        include subheadings to break longer reviews into clear parts—such as plot setup,
+        writing style, pacing, and final thoughts.
+      </p>
+
+      <blockquote>
+        "Every book, every volume you see here, has a soul. The soul of the person who
+        wrote it and of those who read it and lived and dreamed with it."
+      </blockquote>
+
+      <h2>Final Verdict</h2>
+      <p>
+        To reuse this template for a new book, duplicate the file and replace the page
+        title, cover image source, metadata fields, and review paragraphs. If you want a
+        wider or narrower text column, change the <code>--review-column-width</code>
+        variable at the top of the stylesheet.
+      </p>
+    </article>
+
+  </main>
+</body>
+</html>
