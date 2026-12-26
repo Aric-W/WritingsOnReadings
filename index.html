@@ -805,7 +805,7 @@
        - true: Links point directly to standalone HTML files (e.g. "reviews/piranesi.html")
          once you upload your individual review pages to your web server.
        ======================================================================== */
-    const USE_EXTERNAL_REVIEW_FILES = false;
+    const USE_EXTERNAL_REVIEW_FILES = true;
 
     /* Helper to generate crisp inline SVG book covers for the boilerplate */
     function makeCoverSvg(title, author, bgColor, accentColor) {
@@ -972,6 +972,27 @@
         paragraphs: [
           "From its unforgettable opening line, Pachinko moves steadily across decades without ever rushing its characters. Sunja's choices echo through her children and grandchildren in ways that feel painfully real.",
           "Min Jin Lee's plainspoken style lets the emotional weight of each turning point land naturally, making the nearly five hundred pages fly by."
+        ]
+      },
+      {
+        slug: "Leibniz",
+        filePath: "reviews/LeibnizReview.html",
+        title: "Piranesi",
+        author: "Susanna Clarke",
+        genre: "Fantasy",
+        isbn: "978-1-63557-563-7",
+        published: "2020",
+        pages: "272",
+        rating: 5.0,
+        reviewedDate: "2026-11-30",
+        editionCaption: "Hardcover Edition",
+        featured: false,
+        cover: makeCoverSvg("Piranesi", "Susanna Clarke", "#3a4f41", "#d9ccb4"),
+        excerpt: "An unforgettable journal of a man who lives inside an infinite House of classical statues and indoor tides—until traces of another visitor appear.",
+        quote: "The Beauty of the House is immeasurable; its Kindness infinite.",
+        paragraphs: [
+          "Susanna Clarke builds an entire cosmos out of marble vestibules, crashing tides, and the gentle, observant voice of her narrator. At first the journals read like quiet natural history.",
+          "As subtle inconsistencies surface in the narrator's own notes, the novel shifts effortlessly into a gripping psychological mystery without ever losing its sense of wonder."
         ]
       }
     ];
