@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Reading Room — Book Reviews</title>
+  <style>
+    /* ==========================================================================
+       SHARED SITE THEME
+       Matches book-review-template.html so your index and review pages feel
+       like one cohesive publication.
+       ========================================================================== */
+    :root {
+      --page-bg: #f5f4f0;
+      --paper-bg: #ffffff;
+      --text-primary: #1f2328;
+      --text-secondary: #59636e;
+      --border-color: #e2dfd7;
+      --accent-color: #2c4c6e;
+      --accent-hover: #1e3752;
+      --accent-soft: #eef2f6;
+      --star-color: #b8862b;
+
+      --review-column-width: 700px;
+      --site-max-width: 1040px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(245, 244, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .site-nav-inner {
+      max-width: var(--site-max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .site-brand:hover {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       INDEX VIEW CONTAINER
+       ========================================================================== */
+    .site-main {
+      max-width: var(--site-max-width);
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 4.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-color);
+      margin: 0 0 0.6rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-description {
+      margin: 0.9rem 0 0;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       FEATURED REVIEW CARD
+       ========================================================================== */
+    .featured-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-secondary);
+      margin: 0 0 0.9rem;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      align-items: center;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .featured-cover-link {
+      display: flex;
+      justify-content: center;
+    }
+
+    .featured-cover {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease;
+    }
+
+    .featured-cover-link:hover .featured-cover {
+      transform: translateY(-3px);
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .genre-badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-color);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .rating-pill {
+      color: var(--star-color);
+      font-weight: 600;
+    }
+
+    .featured-title {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .featured-title a {
+      color: var(--text-primary);
+    }
+
+    .featured-title a:hover {
+      color: var(--accent-color);
+    }
+
+    .featured-author {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .featured-excerpt {
+      margin: 0 0 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .read-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       FILTER & SEARCH CONTROLS
+       ========================================================================== */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--paper-bg);
+      color: var(--text-secondary);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .search-sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .search-input,
+    .sort-select {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.48rem 0.75rem;
+    }
+
+    .search-input {
+      width: 210px;
+    }
+
+    .search-input:focus,
+    .sort-select:focus {
+      outline: 2px solid rgba(44, 76, 110, 0.25);
+      border-color: var(--accent-color);
+    }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       REVIEW CARDS GRID
+       ========================================================================== */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      border-color: #cfc9bc;
+    }
+
+    .card-cover-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1.25rem 1.25rem;
+      background-color: #faf9f6;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-cover-wrap img {
+      max-height: 210px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.25rem 1.35rem 1.35rem;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .card-title a {
+      color: var(--text-primary);
+    }
+
+    .card-title a:hover {
+      color: var(--accent-color);
+    }
+
+    .card-author {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .card-excerpt {
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION & FOOTER
+       ========================================================================== */
+    .about-section {
+      margin-top: 4rem;
+      padding: 2rem;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-align: center;
+      max-width: var(--review-column-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .about-section h2 {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+    }
+
+    .about-section p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 2rem 1.25rem 3rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       SINGLE REVIEW VIEW (Matches book-review-template.html layout)
+       Allows clicking any review link to preview the full review page in place.
+       ========================================================================== */
+    .review-page {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.1rem;
+    }
+
+    .back-bar {
+      width: 100%;
+      max-width: var(--review-column-width);
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--paper-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .review-header {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .review-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .review-subtitle {
+      margin: 0.65rem 0 0;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .book-images {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .book-images figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .book-images img {
+      display: block;
+      max-width: 100%;
+      max-height: 400px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+    }
+
+    .book-images figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .book-info {
+      width: 100%;
+      max-width: var(--review-column-width);
+      text-align: center;
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+    }
+
+    .book-info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .book-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 88px;
+    }
+
+    .book-info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .book-info-value {
+      margin-top: 0.15rem;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .review-body {
+      width: 100%;
+      max-width: var(--review-column-width);
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: clamp(1.75rem, 5vw, 3.5rem);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .review-body h2 {
+      margin: 2rem 0 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .review-body h2:first-child {
+      margin-top: 0;
+    }
+
+    .review-body p {
+      margin: 0 0 1.25rem;
+    }
+
+    .review-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-body blockquote {
+      margin: 1.5rem 0;
+      padding: 0.25rem 0 0.25rem 1.25rem;
+      border-left: 3px solid var(--accent-color);
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .template-hint {
+      width: 100%;
+      max-width: var(--review-column-width);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .featured-meta {
+        justify-content: center;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .search-sort-group {
+        width: 100%;
+      }
+
+      .sort-select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="site-nav" aria-label="Main Navigation">
+    <div class="site-nav-inner">
+      <a href="#top" class="site-brand" id="brandLink">The Reading Room</a>
+      <ul class="nav-links">
+        <li><a href="#featured" data-nav="featured">Featured</a></li>
+        <li><a href="#reviews" data-nav="reviews">All Reviews</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       INDEX VIEW (Homepage with links to individual book reviews)
+       ======================================================================== -->
+  <main class="site-main" id="indexView">
+
+    <header class="hero" id="top">
+      <p class="hero-eyebrow">Personal Library &amp; Literary Notes</p>
+      <h1 class="hero-title">Book Reviews</h1>
+      <p class="hero-description">
+        Long-form thoughts, honest ratings, and memorable passages from the books
+        I have read recently—from modern literary fiction to science and history.
+      </p>
+    </header>
+
+    <!-- FEATURED REVIEW -->
+    <section class="featured-section" id="featured" aria-label="Featured Review">
+      <h2 class="section-label">Latest Review</h2>
+      <div id="featuredContainer"></div>
+    </section>
+
+    <!-- ALL REVIEWS DIRECTORY -->
+    <section id="reviews" aria-label="All Book Reviews">
+      <h2 class="section-label">Browse Reviews</h2>
+
+      <div class="catalog-controls">
+        <div class="filter-pills" id="genreFilters" role="group" aria-label="Filter by genre"></div>
+
+        <div class="search-sort-group">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search title, author, ISBN..."
+            aria-label="Search reviews"
+          >
+          <select id="sortSelect" class="sort-select" aria-label="Sort reviews">
+            <option value="newest">Sort: Newest First</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="title">Sort: Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-count" id="resultsCount"></p>
+      <div class="review-grid" id="reviewGrid"></div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about" aria-label="About this website">
+      <h2>About The Reading Room</h2>
+      <p>
+        Every review on this site follows the same calm, distraction-free format:
+        cover art, essential edition details like ISBN and page count, and a single-column
+        essay written to be read at an unhurried pace.
+      </p>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       INDIVIDUAL REVIEW VIEW (Preview of book-review-template.html layout)
+       When deploying separate static HTML files (e.g., reviews/piranesi.html),
+       set USE_EXTERNAL_REVIEW_FILES = true in the script below so every link
+       navigates directly to that review's standalone .html file.
+       ======================================================================== -->
+  <main class="review-page hidden" id="reviewView" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    &copy; 2026 The Reading Room &middot; Built with plain HTML &amp; CSS
+  </footer>
+
+  <script>
+    /* ========================================================================
+       DEPLOYMENT SETTING
+       - false (default): Clicking any review opens it right here using your
+         book-review-template.html layout so you can preview everything cleanly.
+       - true: Links point directly to standalone HTML files (e.g. "reviews/piranesi.html")
+         once you upload your individual review pages to your web server.
+       ======================================================================== */
+    const USE_EXTERNAL_REVIEW_FILES = false;
+
+    /* Helper to generate crisp inline SVG book covers for the boilerplate */
+    function makeCoverSvg(title, author, bgColor, accentColor) {
+      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const safeAuthor = author.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const words = safeTitle.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach((word) => {
+        if ((current + " " + word).trim().length <= 16) {
+          current = (current + " " + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+
+      const titleSvg = lines
+        .slice(0, 3)
+        .map((line, i) => `<text x="130" y="${145 + i * 28}" text-anchor="middle" fill="#f5f4f0" font-family="Georgia, serif" font-size="20" font-weight="bold">${line}</text>`)
+        .join("");
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="390" viewBox="0 0 260 390">
+        <rect width="260" height="390" rx="6" fill="${bgColor}"/>
+        <rect x="14" y="14" width="232" height="362" rx="3" fill="none" stroke="${accentColor}" stroke-width="2"/>
+        <line x1="70" y1="95" x2="190" y2="95" stroke="${accentColor}" stroke-width="1.5" opacity="0.8"/>
+        ${titleSvg}
+        <line x1="70" y1="250" x2="190" y2="250" stroke="${accentColor}" stroke-width="1.5" opacity="0.8"/>
+        <text x="130" y="318" text-anchor="middle" fill="${accentColor}" font-family="sans-serif" font-size="13" letter-spacing="1">${safeAuthor}</text>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* ========================================================================
+       BOOK REVIEW CATALOG
+       Add a new object here whenever you publish a new review page.
+       Replace `cover` with your own image path (e.g. "images/piranesi.jpg")
+       and `filePath` with the review's HTML file (e.g. "reviews/piranesi.html").
+       ======================================================================== */
+    const REVIEWS = [
+      {
+        slug: "the-shadow-of-the-wind",
+        filePath: "reviews/the-shadow-of-the-wind.html",
+        title: "The Shadow of the Wind",
+        author: "Carlos Ruiz Zafón",
+        genre: "Fiction",
+        isbn: "978-0-14-303490-2",
+        published: "2001",
+        pages: "487",
+        rating: 4.5,
+        reviewedDate: "2026-12-18",
+        editionCaption: "First Edition Paperback",
+        featured: true,
+        cover: makeCoverSvg("The Shadow of the Wind", "Carlos Ruiz Zafón", "#2c4c6e", "#d4b483"),
+        excerpt: "A labyrinthine mystery set in post-war Barcelona where a forgotten novel pulls a young bookseller's son into a decades-old literary obsession.",
+        quote: "Every book, every volume you see here, has a soul. The soul of the person who wrote it and of those who read it and lived and dreamed with it.",
+        paragraphs: [
+          "Opening inside the secret Cemetery of Forgotten Books, Carlos Ruiz Zafón immediately establishes a world where stories carry real physical weight. Daniel Sempere's decision to adopt a single obscure novel sets off a mystery that spans generations.",
+          "What makes the book linger is its atmosphere. Barcelona feels half-remembered and gothic, full of misty alleys, candlelit bookshops, and eccentric side characters who steal nearly every scene they enter."
+        ]
+      },
+      {
+        slug: "piranesi",
+        filePath: "reviews/piranesi.html",
+        title: "Piranesi",
+        author: "Susanna Clarke",
+        genre: "Fantasy",
+        isbn: "978-1-63557-563-7",
+        published: "2020",
+        pages: "272",
+        rating: 5.0,
+        reviewedDate: "2026-11-30",
+        editionCaption: "Hardcover Edition",
+        featured: false,
+        cover: makeCoverSvg("Piranesi", "Susanna Clarke", "#3a4f41", "#d9ccb4"),
+        excerpt: "An unforgettable journal of a man who lives inside an infinite House of classical statues and indoor tides—until traces of another visitor appear.",
+        quote: "The Beauty of the House is immeasurable; its Kindness infinite.",
+        paragraphs: [
+          "Susanna Clarke builds an entire cosmos out of marble vestibules, crashing tides, and the gentle, observant voice of her narrator. At first the journals read like quiet natural history.",
+          "As subtle inconsistencies surface in the narrator's own notes, the novel shifts effortlessly into a gripping psychological mystery without ever losing its sense of wonder."
+        ]
+      },
+      {
+        slug: "the-left-hand-of-darkness",
+        filePath: "reviews/the-left-hand-of-darkness.html",
+        title: "The Left Hand of Darkness",
+        author: "Ursula K. Le Guin",
+        genre: "Sci-Fi",
+        isbn: "978-0-441-47812-5",
+        published: "1969",
+        pages: "304",
+        rating: 4.8,
+        reviewedDate: "2026-11-12",
+        editionCaption: "50th Anniversary Edition",
+        featured: false,
+        cover: makeCoverSvg("The Left Hand of Darkness", "Ursula K. Le Guin", "#3b4252", "#a3becc"),
+        excerpt: "A lone envoy travels to the frozen planet of Gethen to invite its nations into an interstellar coalition, discovering how deeply culture shapes trust.",
+        quote: "Light is the left hand of darkness and darkness the right hand of light.",
+        paragraphs: [
+          "Rather than focusing on hardware or space battles, Le Guin treats science fiction as anthropology. Every conversation between Genly Ai and Estraven is layered with unspoken assumptions and political tension.",
+          "The long trek across the Gobrin Ice remains one of the finest survival sequences in speculative fiction, turning two cautious strangers into true companions."
+        ]
+      },
+      {
+        slug: "the-warmth-of-other-suns",
+        filePath: "reviews/the-warmth-of-other-suns.html",
+        title: "The Warmth of Other Suns",
+        author: "Isabel Wilkerson",
+        genre: "History",
+        isbn: "978-0-679-76388-8",
+        published: "2010",
+        pages: "622",
+        rating: 4.9,
+        reviewedDate: "2026-10-24",
+        editionCaption: "Vintage Paperback",
+        featured: false,
+        cover: makeCoverSvg("The Warmth of Other Suns", "Isabel Wilkerson", "#6b3a2e", "#e6c38d"),
+        excerpt: "A sweeping narrative history of the Great Migration told through the intimate, deeply reported lives of three individuals who journeyed north and west.",
+        quote: "They did what human beings looking for freedom, throughout history, have often done. They left.",
+        paragraphs: [
+          "Isabel Wilkerson weaves fifteen years of archival research and more than a thousand interviews into a work that reads with the momentum of a great novel.",
+          "By anchoring decades of demographic change in three distinct personal journeys, the book makes the courage and complexity of the Great Migration unmistakable."
+        ]
+      },
+      {
+        slug: "an-immense-world",
+        filePath: "reviews/an-immense-world.html",
+        title: "An Immense World",
+        author: "Ed Yong",
+        genre: "Science",
+        isbn: "978-0-593-13323-1",
+        published: "2022",
+        pages: "464",
+        rating: 4.6,
+        reviewedDate: "2026-10-05",
+        editionCaption: "Hardcover Edition",
+        featured: false,
+        cover: makeCoverSvg("An Immense World", "Ed Yong", "#234f4f", "#d7c98b"),
+        excerpt: "An eye-opening tour of animal senses—from mantis shrimp vision to elephant seismic rumbles—that permanently changes how you look at the outdoors.",
+        quote: "Every creature lives within its own sensory bubble, perceiving only a tiny sliver of an immense world.",
+        paragraphs: [
+          "Ed Yong has a rare gift for translating dense sensory biology into vivid, playful prose. Each chapter focuses on a single sense, revealing perceptual worlds that humans can barely imagine.",
+          "By the final chapter on sensory pollution, the book shifts from pure curiosity to a compelling case for protecting the quiet and darkness other species rely on."
+        ]
+      },
+      {
+        slug: "pachinko",
+        filePath: "reviews/pachinko.html",
+        title: "Pachinko",
+        author: "Min Jin Lee",
+        genre: "Fiction",
+        isbn: "978-1-4555-6392-0",
+        published: "2017",
+        pages: "490",
+        rating: 4.7,
+        reviewedDate: "2026-09-19",
+        editionCaption: "Trade Paperback",
+        featured: false,
+        cover: makeCoverSvg("Pachinko", "Min Jin Lee", "#5c3342", "#e3c598"),
+        excerpt: "Spanning four generations of a Korean family in twentieth-century Japan, this multigenerational saga examines resilience, identity, and quiet sacrifice.",
+        quote: "History has failed us, but no matter.",
+        paragraphs: [
+          "From its unforgettable opening line, Pachinko moves steadily across decades without ever rushing its characters. Sunja's choices echo through her children and grandchildren in ways that feel painfully real.",
+          "Min Jin Lee's plainspoken style lets the emotional weight of each turning point land naturally, making the nearly five hundred pages fly by."
+        ]
+      }
+    ];
+
+    /* Application State */
+    const state = {
+      genre: "All",
+      search: "",
+      sort: "newest"
+    };
+
+    /* DOM References */
+    const indexView = document.getElementById("indexView");
+    const reviewView = document.getElementById("reviewView");
+    const featuredContainer = document.getElementById("featuredContainer");
+    const genreFilters = document.getElementById("genreFilters");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const resultsCount = document.getElementById("resultsCount");
+    const reviewGrid = document.getElementById("reviewGrid");
+    const brandLink = document.getElementById("brandLink");
+
+    function getReviewHref(review) {
+      return USE_EXTERNAL_REVIEW_FILES ? review.filePath : `#review/${review.slug}`;
+    }
+
+    function formatDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const date = new Date(y, m - 1, d);
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function renderFeatured() {
+      const featured = REVIEWS.find((r) => r.featured) || REVIEWS[0];
+      const href = getReviewHref(featured);
+      featuredContainer.innerHTML = `
+        <article class="featured-card">
+          <a href="${href}" class="featured-cover-link" data-review-slug="${featured.slug}">
+            <img class="featured-cover" src="${featured.cover}" alt="Cover of ${featured.title}">
+          </a>
+          <div>
+            <div class="featured-meta">
+              <span class="genre-badge">${featured.genre}</span>
+              <span class="rating-pill">&#9733; ${featured.rating.toFixed(1)} / 5</span>
+              <span>Reviewed ${formatDate(featured.reviewedDate)}</span>
+            </div>
+            <h3 class="featured-title">
+              <a href="${href}" data-review-slug="${featured.slug}">${featured.title}</a>
+            </h3>
+            <p class="featured-author">by ${featured.author} &middot; ISBN ${featured.isbn}</p>
+            <p class="featured-excerpt">${featured.excerpt}</p>
+            <a href="${href}" class="read-link" data-review-slug="${featured.slug}">
+              Read Full Review &rarr;
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGenreFilters() {
+      const genres = ["All", ...Array.from(new Set(REVIEWS.map((r) => r.genre)))];
+      genreFilters.innerHTML = genres
+        .map((genre) => {
+          const activeClass = state.genre === genre ? " active" : "";
+          return `<button type="button" class="filter-btn${activeClass}" data-genre="${genre}">${genre}</button>`;
+        })
+        .join("");
+    }
+
+    function getFilteredReviews() {
+      const query = state.search.trim().toLowerCase();
+      let list = REVIEWS.filter((r) => {
+        const matchesGenre = state.genre === "All" || r.genre === state.genre;
+        const matchesQuery =
+          !query ||
+          r.title.toLowerCase().includes(query) ||
+          r.author.toLowerCase().includes(query) ||
+          r.isbn.toLowerCase().includes(query) ||
+          r.genre.toLowerCase().includes(query);
+        return matchesGenre && matchesQuery;
+      });
+
+      if (state.sort === "rating") {
+        list = [...list].sort((a, b) => b.rating - a.rating);
+      } else if (state.sort === "title") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        list = [...list].sort((a, b) => b.reviewedDate.localeCompare(a.reviewedDate));
+      }
+
+      return list;
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredReviews();
+      resultsCount.textContent =
+        filtered.length === 1
+          ? "Showing 1 book review"
+          : `Showing ${filtered.length} book reviews`;
+
+      if (filtered.length === 0) {
+        reviewGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            No reviews match your current search or genre filter.
+          </div>
+        `;
+        return;
+      }
+
+      reviewGrid.innerHTML = filtered
+        .map((review) => {
+          const href = getReviewHref(review);
+          return `
+            <article class="review-card">
+              <a href="${href}" class="card-cover-wrap" data-review-slug="${review.slug}">
+                <img src="${review.cover}" alt="Cover of ${review.title}">
+              </a>
+              <div class="card-content">
+                <div class="card-top-meta">
+                  <span class="genre-badge">${review.genre}</span>
+                  <span class="rating-pill">&#9733; ${review.rating.toFixed(1)}</span>
+                </div>
+                <h3 class="card-title">
+                  <a href="${href}" data-review-slug="${review.slug}">${review.title}</a>
+                </h3>
+                <p class="card-author">by ${review.author}</p>
+                <p class="card-excerpt">${review.excerpt}</p>
+                <div class="card-footer">
+                  <span>${formatDate(review.reviewedDate)}</span>
+                  <a href="${href}" class="read-link" data-review-slug="${review.slug}">Read Review &rarr;</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function showReview(slug) {
+      const review = REVIEWS.find((r) => r.slug === slug);
+      if (!review) {
+        showIndex();
+        return;
+      }
+
+      document.title = `${review.title} — Book Review`;
+      indexView.classList.add("hidden");
+      reviewView.classList.remove("hidden");
+
+      reviewView.innerHTML = `
+        <div class="back-bar">
+          <button type="button" class="back-btn" id="backToIndexBtn">&larr; Back to All Reviews</button>
+        </div>
+
+        <header class="review-header">
+          <h1 class="review-title">${review.title}</h1>
+          <p class="review-subtitle">Reviewed on ${formatDate(review.reviewedDate)}</p>
+        </header>
+
+        <section class="book-images" aria-label="Book Cover Images">
+          <figure>
+            <img src="${review.cover}" alt="Cover of ${review.title}">
+            <figcaption>${review.editionCaption}</figcaption>
+          </figure>
+        </section>
+
+        <section class="book-info" aria-label="Book Information">
+          <ul class="book-info-list">
+            <li class="book-info-item">
+              <span class="book-info-label">Author</span>
+              <span class="book-info-value">${review.author}</span>
+            </li>
+            <li class="book-info-item">
+              <span class="book-info-label">ISBN</span>
+              <span class="book-info-value">${review.isbn}</span>
+            </li>
+            <li class="book-info-item">
+              <span class="book-info-label">Published</span>
+              <span class="book-info-value">${review.published}</span>
+            </li>
+            <li class="book-info-item">
+              <span class="book-info-label">Pages</span>
+              <span class="book-info-value">${review.pages}</span>
+            </li>
+            <li class="book-info-item">
+              <span class="book-info-label">Rating</span>
+              <span class="book-info-value">${review.rating.toFixed(1)} / 5</span>
+            </li>
+          </ul>
+        </section>
+
+        <article class="review-body" aria-label="Book Review">
+          <h2>Review</h2>
+          ${review.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+          <blockquote>"${review.quote}"</blockquote>
+        </article>
+
+        <p class="template-hint">
+          Standalone file path for hosting: <code>${review.filePath}</code>
+        </p>
+      `;
+
+      const backBtn = document.getElementById("backToIndexBtn");
+      backBtn.addEventListener("click", () => {
+        window.location.hash = "#reviews";
+        showIndex();
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showIndex() {
+      document.title = "The Reading Room — Book Reviews";
+      reviewView.classList.add("hidden");
+      indexView.classList.remove("hidden");
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#review/")) {
+        const slug = hash.replace("#review/", "");
+        showReview(slug);
+      } else {
+        showIndex();
+      }
+    }
+
+    /* Event Listeners */
+    genreFilters.addEventListener("click", (event) => {
+      const btn = event.target.closest(".filter-btn");
+      if (!btn) return;
+      state.genre = btn.dataset.genre;
+      renderGenreFilters();
+      renderGrid();
+    });
+
+    searchInput.addEventListener("input", (event) => {
+      state.search = event.target.value;
+      renderGrid();
+    });
+
+    sortSelect.addEventListener("change", (event) => {
+      state.sort = event.target.value;
+      renderGrid();
+    });
+
+    document.addEventListener("click", (event) => {
+      const reviewLink = event.target.closest("[data-review-slug]");
+      if (reviewLink && !USE_EXTERNAL_REVIEW_FILES) {
+        event.preventDefault();
+        const slug = reviewLink.dataset.reviewSlug;
+        window.location.hash = `#review/${slug}`;
+        showReview(slug);
+      }
+    });
+
+    brandLink.addEventListener("click", () => {
+      showIndex();
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        showIndex();
+      });
+    });
+
+    window.addEventListener("hashchange", handleRoute);
+
+    /* Initial Render */
+    renderFeatured();
+    renderGenreFilters();
+    renderGrid();
+    handleRoute();
+  </script>
+</body>
+</html>
